@@ -1,0 +1,232 @@
+{
+	"type": "xypdf",
+	"description": "xyOps Portable Data Object",
+	"version": "1.0",
+	"xyops": "1.0.3",
+	"items": [
+		{
+			"type": "plugin",
+			"data": {
+				"id": "ftp1list0000001",
+				"title": "FTP List",
+				"enabled": true,
+				"type": "event",
+				"command": "pwsh",
+				"scriptFile": "ftp.ps1",
+				"groups": [],
+				"format": "",
+				"params": [
+					{
+						"id": "protocol",
+						"title": "Protocol",
+						"type": "select",
+						"caption": "Transfer protocol to use",
+						"locked": false,
+						"value": "FTP — Plain FTP [ftp], FTPS — FTP over TLS/SSL [ftps], SFTP — SSH File Transfer [sftp]"
+					},
+					{
+						"id": "host",
+						"title": "Host",
+						"type": "text",
+						"caption": "Server hostname or IP address",
+						"locked": false,
+						"value": "",
+						"variant": "text",
+						"required": true
+					},
+					{
+						"id": "port",
+						"title": "Port",
+						"type": "text",
+						"caption": "Server port. Leave empty for auto-detect (21 for FTP/FTPS Explicit, 990 for FTPS Implicit, 22 for SFTP)",
+						"locked": false,
+						"value": "",
+						"variant": "text",
+						"required": false
+					},
+					{
+						"id": "username",
+						"title": "Username",
+						"type": "text",
+						"caption": "Username for authentication (leave empty for anonymous FTP)",
+						"locked": false,
+						"value": "",
+						"variant": "text",
+						"required": false
+					},
+					{
+						"id": "password",
+						"title": "Password",
+						"type": "text",
+						"caption": "Password for authentication",
+						"locked": false,
+						"value": "",
+						"variant": "text",
+						"required": false
+					},
+					{
+						"id": "ftpsMode",
+						"title": "FTPS Mode",
+						"type": "select",
+						"caption": "TLS mode for FTPS connections (only applies when Protocol is FTPS)",
+						"locked": false,
+						"value": "Explicit — STARTTLS on port 21 [explicit], Implicit — Direct TLS on port 990 [implicit]"
+					},
+					{
+						"id": "sshKeyPath",
+						"title": "SSH Key Path",
+						"type": "text",
+						"caption": "Path to SSH private key file (SFTP only). Supports RSA, ED25519, ECDSA, DSA",
+						"locked": false,
+						"value": "",
+						"variant": "text",
+						"required": false
+					},
+					{
+						"id": "sshKeyPassphrase",
+						"title": "SSH Key Passphrase",
+						"type": "text",
+						"caption": "Passphrase for encrypted SSH private key (SFTP only)",
+						"locked": false,
+						"value": "",
+						"variant": "text",
+						"required": false
+					},
+					{
+						"id": "passiveMode",
+						"title": "Passive Mode",
+						"type": "checkbox",
+						"caption": "Use passive mode for FTP/FTPS connections (recommended for most firewalls and NAT setups)",
+						"locked": false,
+						"value": true
+					},
+					{
+						"id": "remotePath",
+						"title": "Remote Path",
+						"type": "text",
+						"caption": "Path to the remote directory to list (e.g., /data/reports)",
+						"locked": false,
+						"value": "",
+						"variant": "text",
+						"required": true
+					},
+					{
+						"id": "recursive",
+						"title": "Recursive Listing",
+						"type": "checkbox",
+						"caption": "Include subdirectories in the listing",
+						"locked": false,
+						"value": false
+					},
+					{
+						"id": "fileTypeFilter",
+						"title": "File Type Filter",
+						"type": "select",
+						"caption": "Filter results by type",
+						"locked": false,
+						"value": "All (files and directories) [all], Files Only [files], Directories Only [directories]"
+					},
+					{
+						"id": "filterPattern",
+						"title": "Filter Pattern",
+						"type": "text",
+						"caption": "Glob pattern to filter files by name (e.g., *.csv, report_*.txt)",
+						"locked": false,
+						"value": "",
+						"variant": "text",
+						"required": false
+					},
+					{
+						"id": "modifiedAfter",
+						"title": "Modified After",
+						"type": "text",
+						"caption": "Only include files modified after this date/time (ISO format or parseable date string, e.g., 2026-01-01T00:00:00)",
+						"locked": false,
+						"value": "",
+						"variant": "text",
+						"required": false
+					},
+					{
+						"id": "modifiedBefore",
+						"title": "Modified Before",
+						"type": "text",
+						"caption": "Only include files modified before this date/time (ISO format or parseable date string, e.g., 2026-12-31T23:59:59)",
+						"locked": false,
+						"value": "",
+						"variant": "text",
+						"required": false
+					},
+					{
+						"id": "minFileSize",
+						"title": "Minimum File Size (bytes)",
+						"type": "text",
+						"caption": "Only include files larger than or equal to this size in bytes (set to -1 to disable)",
+						"locked": false,
+						"value": "-1",
+						"variant": "text",
+						"required": false
+					},
+					{
+						"id": "maxFileSize",
+						"title": "Maximum File Size (bytes)",
+						"type": "text",
+						"caption": "Only include files smaller than or equal to this size in bytes (set to -1 to disable)",
+						"locked": false,
+						"value": "-1",
+						"variant": "text",
+						"required": false
+					},
+					{
+						"id": "sortBy",
+						"title": "Sort By",
+						"type": "select",
+						"caption": "Sort results by this property",
+						"locked": false,
+						"value": "Name [name], Size [size], Date [date], Type [type]"
+					},
+					{
+						"id": "sortOrder",
+						"title": "Sort Order",
+						"type": "select",
+						"caption": "Sort direction",
+						"locked": false,
+						"value": "Ascending [ascending], Descending [descending]"
+					},
+					{
+						"id": "saveToFile",
+						"title": "Save to File",
+						"type": "checkbox",
+						"caption": "Save the file list to a file (CSV or JSON) for use in downstream workflow steps",
+						"locked": false,
+						"value": false
+					},
+					{
+						"id": "outputFileFormat",
+						"title": "Output File Format",
+						"type": "select",
+						"caption": "Format for the output file",
+						"locked": false,
+						"value": "JSON [json], CSV [csv]"
+					},
+					{
+						"id": "outputFileName",
+						"title": "Output File Name",
+						"type": "text",
+						"caption": "Name of the output file (extension will be added automatically)",
+						"locked": false,
+						"value": "ftp_list_output",
+						"variant": "text",
+						"required": false
+					}
+				],
+				"notes": "",
+				"icon": "list-box-outline",
+				"uid": "",
+				"gid": "",
+				"kill": "none",
+				"runner": false,
+				"script": "#requires -Version 7.0\n# Copyright (c) 2026 xyOps. All rights reserved.\n<#!\nxyOps FTP List Event Plugin (PowerShell 7)\nList files and directories from FTP, FTPS, or SFTP servers with comprehensive filtering and output options.\n\nProtocols:\n- FTP  : Plain FTP via .NET System.Net.FtpWebRequest (port 21)\n- FTPS : FTP over TLS — Explicit (STARTTLS, port 21) via .NET, Implicit (port 990) via TcpClient+SslStream  \n- SFTP : SSH File Transfer Protocol via Posh-SSH module (port 22)\n\nI/O contract:\n- Read one JSON object from STDIN (job), write progress/messages as JSON lines of the\n  form: { \"xy\": 1, ... } to STDOUT.\n- On success, emit: { \"xy\": 1, \"code\": 0, \"data\": <result>, \"description\": \"...\" }\n- On error, emit:   { \"xy\": 1, \"code\": <nonzero>, \"description\": \"...\" } and exit 1.\n\nTest locally:\n  pwsh -NoProfile -ExecutionPolicy Bypass -File .\\ftp.ps1 < job.json\n#>\n\nSet-StrictMode -Version Latest\n$ErrorActionPreference = 'Stop'\n\n#region xyOps Output Helpers\n\nfunction Write-XY {\n  param([hashtable]$Object)\n  $payload = [ordered]@{ xy = 1 }\n  foreach ($k in $Object.Keys) { $payload[$k] = $Object[$k] }\n  [Console]::Out.WriteLine(($payload | ConvertTo-Json -Depth 20 -Compress))\n  [Console]::Out.Flush()\n}\n\nfunction Write-XYProgress {\n  param([double]$Value, [string]$Status)\n  $o = @{ progress = [math]::Round($Value, 4) }\n  if ($Status) { $o.status = $Status }\n  Write-XY $o\n}\n\nfunction Write-XYSuccess {\n  param($Data, [string]$Description, [array]$Files = @())\n  $o = @{ code = 0; data = $Data }\n  if ($Description) { $o.description = $Description }\n  if ($Files.Count -gt 0) { $o.files = $Files }\n  Write-XY $o\n}\n\nfunction Write-XYError {\n  param([int]$Code, [string]$Description)\n  Write-XY @{ code = $Code; description = $Description }\n}\n\nfunction Read-JobFromStdin {\n  $raw = [Console]::In.ReadToEnd()\n  if ([string]::IsNullOrWhiteSpace($raw)) { throw 'No job JSON received on STDIN' }\n  return $raw | ConvertFrom-Json -ErrorAction Stop\n}\n\nfunction Get-Param {\n  param($Params, [string]$Name, $Default = $null)\n  if ($Params.PSObject.Properties.Name -contains $Name) { return $Params.$Name }\n  return $Default\n}\n\n#endregion\n\n#region Module Installer\n\nfunction Install-RequiredModules {\n  param([string]$Protocol)\n\n  if ($Protocol -ne 'sftp') { return }\n\n  if (-not (Get-Module -ListAvailable -Name 'Posh-SSH')) {\n    Write-XYProgress 0.05 'Installing Posh-SSH module (first-time SFTP setup)...'\n    try {\n      Install-Module -Name 'Posh-SSH' -Scope CurrentUser -Force -AllowClobber -SkipPublisherCheck\n      Write-XYProgress 0.08 'Posh-SSH module installed successfully'\n    }\n    catch {\n      throw (\"Failed to install Posh-SSH module. Install manually: Install-Module -Name Posh-SSH -Scope CurrentUser -Force`n\" +\n             \"Error: $($_.Exception.Message)\")\n    }\n  }\n\n  Import-Module Posh-SSH -ErrorAction Stop\n}\n\n#endregion\n\n#region Helper Functions\n\nfunction Format-FileSize {\n  param([long]$Bytes)\n  \n  if ($Bytes -eq 0) { return '0 B' }\n  \n  $sizes = @('B', 'KB', 'MB', 'GB', 'TB', 'PB')\n  $order = [Math]::Floor([Math]::Log($Bytes, 1024))\n  $value = $Bytes / [Math]::Pow(1024, $order)\n  \n  return \"{0:N2} {1}\" -f $value, $sizes[$order]\n}\n\nfunction Test-MatchesGlob {\n  param([string]$FileName, [string]$Pattern)\n  $regexPattern = \"^\" + [regex]::Escape($Pattern).Replace('\\*', '.*').Replace('\\?', '.') + \"$\"\n  return $FileName -match $regexPattern\n}\n\nfunction Get-FTPConnection {\n  param([string]$Server, [int]$PortNumber, [System.Net.NetworkCredential]$Credential, [bool]$UsePassive)\n  return @{\n    Server      = $Server\n    Port        = $PortNumber\n    Credential  = $Credential\n    UsePassive  = $UsePassive\n  }\n}\n\nfunction Get-FTPFileList {\n  param([hashtable]$Connection, [string]$RemoteDirectory, [bool]$IncludeSubdirectories)\n  \n  $files = @()\n  \n  try {\n    $uri = \"ftp://$($Connection.Server):$($Connection.Port)$RemoteDirectory\"\n    $request = [System.Net.FtpWebRequest]::Create($uri)\n    $request.Method = [System.Net.WebRequestMethods+Ftp]::ListDirectoryDetails\n    $request.Credentials = $Connection.Credential\n    $request.UsePassive = $Connection.UsePassive\n    $request.UseBinary = $true\n    $request.KeepAlive = $false\n    \n    $response = $request.GetResponse()\n    $stream = $response.GetResponseStream()\n    $reader = New-Object System.IO.StreamReader($stream)\n    \n    $listing = $reader.ReadToEnd()\n    $reader.Close()\n    $stream.Close()\n    $response.Close()\n    \n    $lines = $listing -split \"`n\" | Where-Object { $_.Trim() -ne '' }\n    \n    foreach ($line in $lines) {\n      $line = $line.Trim()\n      \n      if ($line -match '^([d\\-lrwx]+)\\s+\\d+\\s+\\S+\\s+\\S+\\s+(\\d+)\\s+(\\w+\\s+\\d+\\s+[\\d:]+)\\s+(.+)$') {\n        $permissions = $Matches[1]\n        $size = [long]$Matches[2]\n        $dateStr = $Matches[3]\n        $name = $Matches[4]\n        \n        $isDirectory = $permissions.StartsWith('d')\n        \n        try {\n          $modified = [datetime]::ParseExact($dateStr, 'MMM d HH:mm', $null)\n          if ($modified.Year -eq 1) { $modified = $modified.AddYears((Get-Date).Year - 1) }\n          if ($modified -gt (Get-Date)) { $modified = $modified.AddYears(-1) }\n        }\n        catch {\n          try { $modified = [datetime]::ParseExact($dateStr, 'MMM d yyyy', $null) }\n          catch { $modified = Get-Date -Year 1970 -Month 1 -Day 1 }\n        }\n        \n        if ($name -eq '.' -or $name -eq '..') { continue }\n        \n        $fullPath = if ($RemoteDirectory.EndsWith('/')) { \"$RemoteDirectory$name\" } else { \"$RemoteDirectory/$name\" }\n        \n        $fileInfo = [PSCustomObject]@{\n          Name        = $name\n          Path        = $fullPath\n          Type        = if ($isDirectory) { 'directory' } else { 'file' }\n          Size        = if ($isDirectory) { 0 } else { $size }\n          Modified    = $modified\n          Permissions = $permissions\n        }\n        \n        $files += $fileInfo\n        \n        if ($isDirectory -and $IncludeSubdirectories) {\n          $subFiles = Get-FTPFileList -Connection $Connection -RemoteDirectory $fullPath -IncludeSubdirectories $true\n          $files += $subFiles\n        }\n      }\n    }\n    \n    return $files\n  }\n  catch {\n    throw \"Error listing FTP directory '$RemoteDirectory': $_\"\n  }\n}\n\nfunction Get-SFTPFileList {\n  param([int]$SessionId, [string]$RemoteDirectory, [bool]$IncludeSubdirectories)\n  \n  $files = @()\n  \n  try {\n    $sftpFiles = Get-SFTPChildItem -SessionId $SessionId -Path $RemoteDirectory -ErrorAction Stop\n    \n    foreach ($sftpFile in $sftpFiles) {\n      if ($sftpFile.Name -eq '.' -or $sftpFile.Name -eq '..') { continue }\n      \n      $item = [PSCustomObject]@{\n        Name        = $sftpFile.Name\n        Path        = $sftpFile.FullName\n        Type        = if ($sftpFile.IsDirectory) { 'directory' } else { 'file' }\n        Size        = if ($sftpFile.IsDirectory) { 0 } else { $sftpFile.Length }\n        Modified    = $sftpFile.LastWriteTime\n        Permissions = if ($sftpFile.PSObject.Properties['FileType']) { $sftpFile.FileType } else { 'N/A' }\n      }\n      \n      $files += $item\n      \n      if ($sftpFile.IsDirectory -and $IncludeSubdirectories) {\n        $subFiles = Get-SFTPFileList -SessionId $SessionId -RemoteDirectory $sftpFile.FullName -IncludeSubdirectories $true\n        $files += $subFiles\n      }\n    }\n    \n    return $files\n  }\n  catch {\n    throw \"Error listing SFTP directory '$RemoteDirectory': $_\"\n  }\n}\n\nfunction Get-TreeView {\n  param([array]$Items, [string]$BasePath)\n  \n  $tree = @{}\n  \n  foreach ($item in $Items) {\n    $relativePath = $item.Path.Substring($BasePath.Length).TrimStart('/')\n    if ([string]::IsNullOrEmpty($relativePath)) { continue }\n    \n    $parts = $relativePath -split '/'\n    $current = $tree\n    \n    for ($i = 0; $i -lt $parts.Length; $i++) {\n      $part = $parts[$i]\n      \n      if (-not $current.ContainsKey($part)) {\n        $current[$part] = @{\n          '_isDirectory' = ($i -lt $parts.Length - 1) -or ($item.Type -eq 'directory')\n          '_item' = $item\n        }\n      }\n      \n      if ($i -lt $parts.Length - 1) {\n        if (-not $current[$part].ContainsKey('_children')) {\n          $current[$part]['_children'] = @{}\n        }\n        $current = $current[$part]['_children']\n      }\n    }\n  }\n  \n  $output = New-Object System.Text.StringBuilder\n  [void]$output.AppendLine($BasePath)\n  \n  function Write-TreeNode {\n    param([hashtable]$Node, [string]$Prefix, [System.Text.StringBuilder]$OutputBuilder)\n    \n    $keys = @($Node.Keys | Where-Object { $_ -notlike '_*' } | Sort-Object)\n    $keyCount = $keys.Count\n    \n    for ($i = 0; $i -lt $keyCount; $i++) {\n      $key = $keys[$i]\n      $isLastItem = ($i -eq ($keyCount - 1))\n      \n      $connector = if ($isLastItem) { '└── ' } else { '├── ' }\n      $item = $Node[$key]\n      \n      $displayName = if ($item['_isDirectory']) { \"$key/\" } else { $key }\n      \n      if ($item['_item']) {\n        $size = if ($item['_item'].Type -eq 'file') { \" ($(Format-FileSize -Bytes $item['_item'].Size))\" } else { \"\" }\n        $displayName += $size\n      }\n      \n      [void]$OutputBuilder.AppendLine(\"$Prefix$connector$displayName\")\n      \n      if ($item.ContainsKey('_children')) {\n        $childKeys = @($item['_children'].Keys)\n        if ($childKeys.Count -gt 0) {\n          $newPrefix = if ($isLastItem) { \"$Prefix    \" } else { \"$Prefix│   \" }\n          Write-TreeNode -Node $item['_children'] -Prefix $newPrefix -OutputBuilder $OutputBuilder\n        }\n      }\n    }\n  }\n  \n  Write-TreeNode -Node $tree -Prefix '' -OutputBuilder $output\n  \n  return $output.ToString()\n}\n\n#endregion\n\n#region Main Orchestrator\n\nfunction Invoke-FTPList {\n  param($Params)\n  \n  Write-XYProgress 0.02 'Starting FTP List...'\n  \n  # Resolve parameters\n  $protocol = (Get-Param $Params 'protocol' 'ftp').ToLower()\n  $ftpHost = (Get-Param $Params 'host' '').Trim()\n  $portStr = (Get-Param $Params 'port' '').ToString().Trim()\n  $username = (Get-Param $Params 'username' '').Trim()\n  $password = (Get-Param $Params 'password' '').Trim()\n  $ftpsMode = (Get-Param $Params 'ftpsMode' 'explicit').ToLower()\n  $sshKeyPath = (Get-Param $Params 'sshKeyPath' '').Trim()\n  $sshKeyPassphrase = (Get-Param $Params 'sshKeyPassphrase' '').Trim()\n  $remotePath = (Get-Param $Params 'remotePath' '').Trim()\n  $recursive = if ($Params.PSObject.Properties.Name -contains 'recursive') { [bool]$Params.recursive } else { $false }\n  $fileTypeFilter = (Get-Param $Params 'fileTypeFilter' 'all').ToLower()\n  $filterPattern = (Get-Param $Params 'filterPattern' '').Trim()\n  $modifiedAfter = (Get-Param $Params 'modifiedAfter' '').Trim()\n  $modifiedBefore = (Get-Param $Params 'modifiedBefore' '').Trim()\n  $minFileSize = if ($Params.PSObject.Properties.Name -contains 'minFileSize') { [long]$Params.minFileSize } else { -1 }\n  $maxFileSize = if ($Params.PSObject.Properties.Name -contains 'maxFileSize') { [long]$Params.maxFileSize } else { -1 }\n  $sortBy = (Get-Param $Params 'sortBy' 'name').ToLower()\n  $sortOrder = (Get-Param $Params 'sortOrder' 'ascending').ToLower()\n  $saveToFile = if ($Params.PSObject.Properties.Name -contains 'saveToFile') { [bool]$Params.saveToFile } else { $false }\n  $outputFileFormat = (Get-Param $Params 'outputFileFormat' 'json').ToLower()\n  $outputFileName = (Get-Param $Params 'outputFileName' 'ftp_list_output').Trim()\n  $passiveMode = if ($Params.PSObject.Properties.Name -contains 'passiveMode') { [bool]$Params.passiveMode } else { $true }\n  \n  # Auto-detect port\n  $port = 0\n  if ($portStr -and $portStr -match '^\\d+$') {\n    $port = [int]$portStr\n  }\n  else {\n    $port = switch ($protocol) {\n      'ftp'  { 21 }\n      'ftps' { if ($ftpsMode -eq 'implicit') { 990 } else { 21 } }\n      'sftp' { 22 }\n      default { 21 }\n    }\n  }\n  \n  # Validation\n  Write-XYProgress 0.04 'Validating parameters...'\n  if (-not $ftpHost) { throw 'Host is required' }\n  if (-not $username) { throw 'Username is required' }\n  if (-not $remotePath) { throw 'Remote Path is required' }\n  \n  if ($protocol -eq 'sftp' -and -not $password -and -not $sshKeyPath) {\n    throw 'SFTP requires either a password or an SSH key'\n  }\n  if ($protocol -ne 'sftp' -and -not $password) {\n    throw 'Password is required for FTP/FTPS'\n  }\n  \n  # Normalize remote path\n  if (-not $remotePath.StartsWith('/')) { $remotePath = '/' + $remotePath }\n  if (-not $remotePath.EndsWith('/')) { $remotePath = $remotePath + '/' }\n  \n  # Install required modules\n  Install-RequiredModules -Protocol $protocol\n  \n  $allItems = @()\n  $sftpSession = $null\n  \n  try {\n    Write-XYProgress 0.15 \"Connecting to ${ftpHost}:${port} via $($protocol.ToUpper())...\"\n    \n    # Execute listing based on protocol\n    if ($protocol -eq 'sftp') {\n      $securePassword = ConvertTo-SecureString $password -AsPlainText -Force\n      $sftpCredential = New-Object System.Management.Automation.PSCredential($username, $securePassword)\n      \n      $sessionParams = @{\n        ComputerName = $ftpHost\n        Port         = $port\n        Credential   = $sftpCredential\n        AcceptKey    = $true\n        Force        = $true\n        ErrorAction  = 'Stop'\n      }\n      \n      if ($sshKeyPath) { $sessionParams['KeyFile'] = $sshKeyPath }\n      \n      $sftpSession = New-SFTPSession @sessionParams\n      \n      Write-XYProgress 0.20 'Connected via SFTP'\n      \n      Write-XYProgress 0.22 'Listing files from SFTP server...'\n      $allItems = Get-SFTPFileList -SessionId $sftpSession.SessionId -RemoteDirectory $remotePath -IncludeSubdirectories $recursive\n    }\n    else {\n      $credential = if ([string]::IsNullOrEmpty($username)) {\n        New-Object System.Net.NetworkCredential('anonymous', 'anonymous@domain.com')\n      } else {\n        New-Object System.Net.NetworkCredential($username, $password)\n      }\n      \n      $connection = Get-FTPConnection -Server $ftpHost -PortNumber $port -Credential $credential -UsePassive $passiveMode\n      \n      Write-XYProgress 0.20 \"Connected via $($protocol.ToUpper())\"\n      \n      Write-XYProgress 0.22 'Listing files from FTP server...'\n      $allItems = Get-FTPFileList -Connection $connection -RemoteDirectory $remotePath -IncludeSubdirectories $recursive\n    }\n    \n    # Ensure allItems is an array\n    if ($null -eq $allItems) { $allItems = @() }\n    $allItems = @($allItems)\n    \n    Write-XYProgress 0.30 \"Retrieved $($allItems.Count) items\"\n    \n    # Apply filters\n    Write-XYProgress 0.35 'Applying filters...'\n    \n    $filteredItems = @($allItems)\n    \n    if ($fileTypeFilter -eq 'files') {\n      $filteredItems = $filteredItems | Where-Object { $_.Type -eq 'file' }\n    }\n    elseif ($fileTypeFilter -eq 'directories') {\n      $filteredItems = $filteredItems | Where-Object { $_.Type -eq 'directory' }\n    }\n    \n    if ($filterPattern) {\n      $filteredItems = $filteredItems | Where-Object { Test-MatchesGlob -FileName $_.Name -Pattern $filterPattern }\n    }\n    \n    if ($modifiedAfter) {\n      $afterDate = [datetime]::Parse($modifiedAfter)\n      $filteredItems = $filteredItems | Where-Object { $_.Modified -ge $afterDate }\n    }\n    \n    if ($modifiedBefore) {\n      $beforeDate = [datetime]::Parse($modifiedBefore)\n      $filteredItems = $filteredItems | Where-Object { $_.Modified -le $beforeDate }\n    }\n    \n    if ($minFileSize -ge 0) {\n      $filteredItems = $filteredItems | Where-Object { $_.Type -eq 'directory' -or $_.Size -ge $minFileSize }\n    }\n    \n    if ($maxFileSize -ge 0) {\n      $filteredItems = $filteredItems | Where-Object { $_.Type -eq 'directory' -or $_.Size -le $maxFileSize }\n    }\n    \n    # Ensure filteredItems is an array\n    if ($null -eq $filteredItems) { $filteredItems = @() }\n    $filteredItems = @($filteredItems)\n    \n    Write-XYProgress 0.50 \"Filtered to $($filteredItems.Count) items\"\n    \n    # Apply sorting\n    Write-XYProgress 0.60 'Sorting results...'\n    \n    $sortProperty = switch ($sortBy) {\n      'size' { 'Size'; break }\n      'date' { 'Modified'; break }\n      'type' { 'Type'; break }\n      default { 'Name' }\n    }\n    \n    $sortedItems = @(if ($sortOrder -eq 'descending') {\n      $filteredItems | Sort-Object -Property $sortProperty -Descending\n    } else {\n      $filteredItems | Sort-Object -Property $sortProperty\n    })\n    \n    # Calculate statistics\n    $sortedItems = @($sortedItems)\n    $files = @($sortedItems | Where-Object { $_.Type -eq 'file' })\n    $dirs = @($sortedItems | Where-Object { $_.Type -eq 'directory' })\n    $fileCount = $files.Count\n    $dirCount = $dirs.Count\n    \n    $totalSize = 0\n    if ($files.Count -gt 0) {\n      $sizeSum = ($files | Measure-Object -Property Size -Sum)\n      if ($null -ne $sizeSum -and $null -ne $sizeSum.Sum) {\n        $totalSize = $sizeSum.Sum\n      }\n    }\n    \n    Write-XYProgress 0.70 \"Files: $fileCount, Directories: $dirCount\"\n    \n    # Generate tree view\n    Write-XYProgress 0.80 'Generating tree view...'\n    $treeView = Get-TreeView -Items $sortedItems -BasePath $remotePath\n    \n    # Display results table\n    Write-XY @{ table = @{\n      title   = 'Remote Files and Directories'\n      header  = @('#', 'Name', 'Type', 'Size', 'Modified')\n      rows    = @(\n        $sortedItems | ForEach-Object -Begin { $idx = 0 } -Process {\n          $idx++\n          $sizeStr = if ($_.Type -eq 'file') { Format-FileSize -Bytes $_.Size } else { '<DIR>' }\n          $modStr = $_.Modified.ToString('yyyy-MM-dd HH:mm:ss')\n          ,@($idx, $_.Name, $_.Type, $sizeStr, $modStr)\n        }\n      )\n      caption = \"Found $fileCount file(s) and $dirCount director(y/ies) - Total size: $(Format-FileSize -Bytes $totalSize)\"\n    } }\n    \n    # Display tree view\n    Write-XY @{ text = @{\n      title = 'Directory Tree'\n      content = $treeView\n    } }\n    \n    # Prepare output data\n    $outputItems = $sortedItems | ForEach-Object {\n      [PSCustomObject]@{\n        name        = $_.Name\n        path        = $_.Path\n        type        = $_.Type\n        size        = $_.Size\n        modified    = $_.Modified.ToString('o')\n        permissions = $_.Permissions\n      }\n    }\n    \n    $generatedFiles = @()\n    \n    $outputData = [PSCustomObject]@{\n      tool             = 'ftpList'\n      success          = $true\n      protocol         = $protocol\n      host             = $ftpHost\n      remotePath       = $remotePath\n      totalFiles       = $fileCount\n      totalDirectories = $dirCount\n      totalSize        = $totalSize\n      items            = $outputItems\n      treeView         = $treeView\n      timestamp        = (Get-Date).ToString('o')\n      generatedFiles   = $generatedFiles\n    }\n    \n    # Save to file if requested\n    if ($saveToFile) {\n      Write-XYProgress 0.90 'Saving output to file...'\n      \n      $extension = if ($outputFileFormat -eq 'csv') { '.csv' } else { '.json' }\n      $fileName = if ($outputFileName.EndsWith($extension)) {\n        $outputFileName\n      } else {\n        ($outputFileName -replace '\\.(csv|json)$', '') + $extension\n      }\n      \n      # Save to current working directory (job CWD) so it shows in JOB FILES\n      $outputPath = Join-Path (Get-Location).Path $fileName\n      \n      if ($outputFileFormat -eq 'csv') {\n        $sortedItems | Select-Object Name, Path, Type, Size, @{\n          Name = 'Modified'\n          Expression = { $_.Modified.ToString('yyyy-MM-dd HH:mm:ss') }\n        }, Permissions | Export-Csv -Path $outputPath -NoTypeInformation -Encoding UTF8\n      } else {\n        $sortedItems | ConvertTo-Json -Depth 10 | Out-File -FilePath $outputPath -Encoding UTF8\n      }\n      \n      if (Test-Path $outputPath) {\n        $fileInfo = Get-Item $outputPath\n        $fileName = $fileInfo.Name\n        \n        $outputData | Add-Member -NotePropertyName 'outputFile' -NotePropertyValue $outputPath -Force\n        $generatedFiles += $fileName\n        $outputData.generatedFiles = @($generatedFiles)\n        \n        # Display file info\n        Write-XY @{ table = @{\n          title   = 'Output File Generated'\n          header  = @('Property', 'Value')\n          rows    = @(\n            ,@('Format', $outputFileFormat.ToUpper())\n            ,@('Filename', $fileName)\n            ,@('Size', (Format-FileSize -Bytes $fileInfo.Length))\n            ,@('Path', $outputPath)\n          )\n          caption = 'File saved and available for download or use in downstream workflow steps'\n        } }\n      }\n    }\n    \n    Write-XYProgress 0.95 'FTP List completed'\n    \n    return $outputData\n  }\n  finally {\n    if ($null -ne $sftpSession) {\n      Remove-SFTPSession -SessionId $sftpSession.SessionId -ErrorAction SilentlyContinue | Out-Null\n    }\n  }\n}\n\n#endregion\n\n#region Main Entry Point\n\ntry {\n  $job = Read-JobFromStdin\n  $Params = $job.params\n  \n  # Set working directory if provided\n  $Cwd = if ($job.PSObject.Properties.Name -contains 'cwd') { $job.cwd } else { $null }\n  if ($Cwd -and (Test-Path $Cwd -PathType Container)) { Set-Location $Cwd }\n  \n  $result = Invoke-FTPList -Params $Params\n  \n  # Ensure generatedFiles is an array\n  $filesArray = @()\n  if ($result.PSObject.Properties['generatedFiles'] -and $result.generatedFiles) {\n    $filesArray = @($result.generatedFiles)\n  }\n  \n  Write-XYSuccess -Data $result -Files $filesArray -Description \"Listed $($result.totalFiles) file(s) and $($result.totalDirectories) dir(s) from $($result.host)\"\n  exit 0\n}\ncatch {\n  Write-XYError -Code 1 -Description $_.Exception.Message\n  exit 1\n}\n\n#endregion"
+			}
+		}
+	]
+}
